@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanika Kale | Professional Portfolio</title>
+    <style>
+        /* Modern CSS Reset & Design Tokens */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-main: #0f172a;       /* Dark Slate Background */
+            --bg-card: #1e293b;       /* Premium Card Background */
+            --border-color: #334155;  /* Subtle Dividers */
+            --text-primary: #f8fafc;  /* Main White Text */
+            --text-secondary: #94a3b8;/* Secondary Muted Text */
+            --accent-blue: #38bdf8;   /* LinkedIn Blue Accent */
+            --tag-bg: rgba(56, 189, 248, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Sticky Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Header / Hero Section with Profile Picture Layout */
+        header {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 60px 20px;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Profile Picture Styling */
+        .profile-img-container {
+            flex-shrink: 0;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-blue);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            background-color: #0f172a;
+        }
+
+        .header-text {
+            flex-grow: 1;
+        }
+
+        header h1 {
+            color: var(--text-primary);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        header h2 {
+            color: var(--accent-blue);
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .meta-info {
+                justify-content: center;
+            }
+        }
+
+        .meta-info span {
+            background-color: #1e293b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Professional Summary Box */
+        .summary-box {
+            background-color: rgba(56, 189, 248, 0.02);
+            border-left: 4px solid var(--accent-blue);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+
+        .summary-box h3 {
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        /* Layout Architecture Split */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        section {
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scroll-hint {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            font-weight: normal;
+        }
+
+        /* Generic Card Styling */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.05);
+            border-color: #475569;
+        }
+
+        /* Horizontal Scroll Flex Row for Projects & Certifications */
+        .horizontal-scroll-row {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            scroll-snap-type: x mandatory;
+        }
+
+        /* Custom Scrollbar for Row */
+        .horizontal-scroll-row::-webkit-scrollbar {
+            height: 8px;
+        }
+        .horizontal-scroll-row::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        .horizontal-scroll-row::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        .horizontal-scroll-row::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Horizontal Card Layout Overrides */
+        .horizontal-scroll-row .card {
+            flex: 0 0 340px; /* Fixed width for horizontal layout consistency */
+            scroll-snap-align: start;
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .badge {
+            background-color: var(--tag-bg);
+            color: var(--accent-blue);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            white-space: nowrap;
+        }
+
+        .card-body-text {
+            font-size: 0.9rem;
+            text-align: justify;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        /* Sidebar Stack Component */
+        .skill-group {
+            margin-bottom: 20px;
+        }
+
+        .skill-group h4 {
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skills-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .list-style-bullet {
+            list-style: none;
+        }
+
+        .list-style-bullet li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .list-style-bullet li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        /* Footer Info */
+        footer {
+            background-color: #0b0f19;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Layout Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Sanika Kale.</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#experience">Internships</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Master Header Profiler -->
+    <header>
+        <div class="header-content">
+            <!-- Profile Photo Container linked to requested filename -->
+            <div class="profile-img-container">
+                <img class="profile-img" src="sanika-photo.jpg" alt="Sanika Kale Profile Picture">
+            </div>
+            
+            <div class="header-text">
+                <h1>Sanika Kale</h1>
+                <h2>Electronics & Telecommunication Engineering Student</h2>
+                
+                <div class="meta-info">
+                    <span>📍 Nagpur, Maharashtra, India</span>
+                    <span>📧 skale0860@gmail.com</span>
+                    <span>📱 +91-8550902482</span>
+                </div>
+
+                <!-- Professional Summary System Injection -->
+                <div class="summary-box">
+                    <h3>Professional Summary</h3>
+                    <p>Motivated Electronics and Telecommunication Engineering student with a diploma background, currently pursuing a bachelor’s degree. Possesses strong foundational knowledge in electronics and hands-on experience with Arduino-based projects such as obstacle avoiding and line-following robots. Actively participates in internships and technical activities, with a keen interest in learning new technologies, web development, and building practical solutions.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Split Layout Map -->
+    <div class="container">
+        
+        <!-- Left Wing Layout Structure -->
+        <main style="overflow: hidden;">
+            
+            <!-- About Section Box -->
+            <section id="about">
+                <h2 class="section-title">About Me</h2>
+                <div class="card">
+                    <p>Hello! I am Sanika Kale, currently pursuing B.Tech in Electronics and Telecommunication Engineering at KDK College of Engineering. I completed my Diploma from Government Polytechnic Nagpur. I have actively participated in technical programs, internships, certification courses, and innovation-based learning opportunities.</p>
+                </div>
+            </section>
+
+            <!-- Education Sequence -->
+            <section id="education">
+                <h2 class="section-title">Education</h2>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Bachelor of Technology (B.Tech)</div>
+                        <span class="badge">Pursuing</span>
+                    </div>
+                    <div class="card-subtitle">Electronics & Telecommunication Engineering</div>
+                    <p style="font-size: 0.9rem;">Institution: KDK College of Engineering</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Diploma Engineering</div>
+                        <span class="badge">Completed</span>
+                    </div>
+                    <p style="font-size: 0.9rem;">Institution: Government Polytechnic Nagpur</p>
+                </div>
+            </section>
+
+            <!-- HORIZONTAL ROW: Projects Module Area -->
+            <section id="projects">
+                <h2 class="section-title">Projects Undertaken <span class="scroll-hint">Swipe Horizontal ↔</span></h2>
+                
+                <div class="horizontal-scroll-row">
+                    
+                    <!-- Project 1: Obstacle Robot -->
+                    <div class="card">
+                        <div>
+                            <div class="card-title">Obstacle Avoiding Robot</div>
+                            <div class="card-subtitle">Arduino & Automation</div>
+                            <p class="card-body-text">Developed an obstacle avoiding robot using Arduino and ultrasonic sensors. The robot detects obstacles in its path and automatically changes direction to avoid collisions. Worked on circuit design, sensor integration, and programming.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Arduino</span><span class="skill-tag">Sensors</span><span class="skill-tag">Embedded</span></div>
+                    </div>
+
+                    <!-- Project 2: Line Follower -->
+                    <div class="card">
+                        <div>
+                            <div class="card-title">Line Follower Robot</div>
+                            <div class="card-subtitle">Mentor: Prof. Khule Sir | Team Size: 1</div>
+                            <p class="card-body-text">Engineered an automated tracking robotics platform utilizing logic based arrays tied to IR sensor inputs. Configured embedded software routines for micro-path tuning and localized line path traversal.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">IR Sensors</span><span class="skill-tag">Circuit Design</span><span class="skill-tag">Automation</span></div>
+                    </div>
+
+                    <!-- Project 3: Birthday Website -->
+                    <div class="card">
+                        <div>
+                            <div class="card-title">Birthday Website Project</div>
+                            <div class="card-subtitle">Web Interaction Layout</div>
+                            <p class="card-body-text">Developed an interactive holiday website layout mapping asset video integration, audio tracks sync, and sleek canvas response workflows.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Programming</span><span class="skill-tag">User Interaction</span></div>
+                    </div>
+
+                    <!-- Project 4: E-Waste Analysis -->
+                    <div class="card">
+                        <div>
+                            <div class="card-title">E-Waste Generation Analysis</div>
+                            <div class="card-subtitle">Technical Presentation</div>
+                            <p class="card-body-text">Created a detailed research presentation analyzing global and national e-waste generation trends, evaluating recycling framework loopholes, and toxic metal scrap environmental lifecycle concerns.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Research</span><span class="skill-tag">Sustainability</span></div>
+                    </div>
+
+                    <!-- Project 5: Sustainability -->
+                    <div class="card">
+                        <div>
+                            <div class="card-title">Sustainability Project</div>
+                            <div class="card-subtitle">Skills4Future Initiative</div>
+                            <p class="card-body-text">Developed a domain concept project centered completely on ecological optimization patterns, tech product tracking lifecycles, and sustainable green technology frameworks.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Green Tech</span><span class="skill-tag">Eco Innovation</span></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- HORIZONTAL ROW: Certifications Module Area -->
+            <section id="certifications">
+                <h2 class="section-title">Professional Certifications <span class="scroll-hint">Swipe Horizontal ↔</span></h2>
+                
+                <div class="horizontal-scroll-row">
+                    
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">Google Student Ambassador</div></div>
+                            <p class="card-body-text">Represented Google on campus through targeted developer workshops, tech events, and community-wide tool awareness initiatives while managing diverse core teams.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Leadership</span><span class="skill-tag">Public Speaking</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">Google Gemini Write-Off</div></div>
+                            <p class="card-body-text">Successfully participated in the national competition hosted on Unstop under the Google Student Ambassador Program. Showcased advanced AI-assisted technical prompt workflows.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Creativity</span><span class="skill-tag">Problem-Solving</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">UI/UX Design Certification</div></div>
+                            <p class="card-body-text">Mastered user-centered UI/UX layout mechanics, responsive wireframing blueprints, high-fidelity digital prototyping systems, and interface validation tests.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">UX Design</span><span class="skill-tag">User Research</span><span class="skill-tag">Prototyping</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">Green Skills & AI</div></div>
+                            <p class="card-body-text">Completed specialized cross-domain research modeling environmental challenge factors mapped alongside predictive Machine Learning algorithms.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Python</span><span class="skill-tag">Machine Learning</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">Agri Drone Technician</div></div>
+                            <p class="card-body-text">Acquired deep architectural operational frameworks governing multi-rotor drone layouts, custom embedded telemetry links, and precision agricultural automation systems.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Drone Design</span><span class="skill-tag">Embedded Systems</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">Technology Cyber Job Sim</div></div>
+                            <p class="card-body-text">Evaluated system architecture vulnerability loops, network risks vector analysis, real-time patch deployments, and data infrastructure security playbooks.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Cybersecurity</span><span class="skill-tag">Threat Analysis</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">Grid Connected Solar Plant</div></div>
+                            <p class="card-body-text">Studied central photovoltaic cell layouts, high-capacity grid integration, inversion sync protocols, and plant safety performance statistics.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Solar Systems</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">E-Vehicles: The Future</div></div>
+                            <p class="card-body-text">Analyzed electric drivetrain architectures, battery management system (BMS) logic, smart grid distribution loads, and sustainable green logistics paths.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">EV Tech</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">C & C++ Programming</div></div>
+                            <p class="card-body-text">Engineered clean logical frameworks covering custom structured data algorithms, runtime pointer manipulation, file I/O operations, and pure OOP architectures.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Programming</span><span class="skill-tag">OOP</span></div>
+                    </div>
+
+                    <div class="card">
+                        <div>
+                            <div class="card-header"><div class="card-title">Tata Crucible Quiz 2025</div></div>
+                            <p class="card-body-text">Demonstrated rapid critical analysis inside competitive environments covering core economics, emerging technological transformations, and industrial shifts.</p>
+                        </div>
+                        <div class="skills-flex"><span class="skill-tag">Analytical</span><span class="skill-tag">Knowledge Eng.</span></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Internships Stack Component -->
+            <section id="experience">
+                <h2 class="section-title">Internships & Training</h2>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Android Developer Virtual Internship</div>
+                        <span class="badge">Google Developers & AICTE</span>
+                    </div>
+                    <div class="card-subtitle">Organization: Google Developers, AICTE & EduSkills</div>
+                    <p style="font-size: 0.9rem;">Worked on Android application development, UI implementation, debugging, API integration, and testing using industry-relevant development workflows.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Deloitte Cybersecurity Job Simulation</div>
+                        <span class="badge">Virtual Simulation</span>
+                    </div>
+                    <div class="card-subtitle">Organization: Deloitte Australia</div>
+                    <p style="font-size: 0.9rem;">Analyzed cyber threats, identified core security vulnerabilities, and proposed strategic mitigation frameworks through simulated corporate business scenarios.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Agri Drone Technician Training</div>
+                        <span class="badge">Hands-on Training</span>
+                    </div>
+                    <div class="card-subtitle">Organization: Skill Development Program</div>
+                    <p style="font-size: 0.9rem;">Completed intensive training in agricultural drone operations, payload maintenance, crop monitoring, pesticide spraying setups, and analytical mapping data collection.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Right Wing Layout Structure (Sidebar Panels) -->
+        <aside>
+            <section>
+                <h3 class="section-title" style="font-size:1.2rem;">Technical Skillset</h3>
+                <div class="card">
+                    <div class="skill-group">
+                        <h4>Programming</h4>
+                        <div class="skills-flex">
+                            <span class="skill-tag">C</span><span class="skill-tag">C++</span>
+                            <span class="skill-tag">Python</span><span class="skill-tag">Java</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group" style="margin-top:20px;">
+                        <h4>Engineering Domain</h4>
+                        <div class="skills-flex">
+                            <span class="skill-tag">Embedded Systems</span><span class="skill-tag">Digital Electronics</span>
+                            <span class="skill-tag">Drone Tech</span><span class="skill-tag">Solar Systems</span><span class="skill-tag">Electric Vehicles</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group" style="margin-top:20px;">
+                        <h4>Design Systems</h4>
+                        <div class="skills-flex">
+                            <span class="skill-tag">UI/UX Design</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group" style="margin-top:20px;">
+                        <h4>Professional Toolkit</h4>
+                        <div class="skills-flex">
+                            <span class="skill-tag">Leadership</span><span class="skill-tag">Teamwork</span>
+                            <span class="skill-tag">Problem Solving</span><span class="skill-tag">Presentation</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="section-title" style="font-size:1.2rem;">Core Focus</h3>
+                <div class="card">
+                    <ul class="list-style-bullet">
+                        <li>Embedded Systems</li>
+                        <li>UI/UX Design</li>
+                        <li>Android Development</li>
+                        <li>Drone Technology</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="section-title" style="font-size:1.2rem;">Key Highlights</h3>
+                <div class="card">
+                    <ul class="list-style-bullet" style="color: var(--text-primary);">
+                        <li>Google Student Ambassador</li>
+                        <li>Google Gemini Write-Off Track</li>
+                        <li>Tata Crucible Quiz 2025 Participant</li>
+                        <li>Multiple Technical Certifications</li>
+                    </ul>
+                </div>
+            </section>
+        </aside>
+
+    </div>
+
+    <!-- Contact Bottom Footer -->
+    <footer id="contact">
+        <p style="color: var(--text-primary); font-weight: 600; margin-bottom: 12px; font-size: 1.1rem;">Get In Touch</p>
+        <p>📬 Email: skale0860@gmail.com &nbsp;|&nbsp; 📞 Phone: +91-8550902482</p>
+        <p style="margin-top: 20px; color: #475569; font-size: 0.8rem;">&copy; 2026 Sanika Kale.</p>
+    </footer>
+
+</body>
+</html>
